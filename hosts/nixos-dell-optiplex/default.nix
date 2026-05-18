@@ -61,6 +61,14 @@
   programs.starship.enable = true;
   programs.zoxide.enable = true;
 
+  programs.hyprland = {
+    enable = true;
+    withUWSM = true;
+    xwayland.enable = true;
+  };
+
+  environment.sessionVariables.NIXOS_OZONE_WL = "1";
+
   users.users.wim = {
     isNormalUser = true;
     description = "Wim Wenigerkind";
@@ -79,6 +87,12 @@
   environment.systemPackages = with pkgs; [
     ghostty
     google-chrome
+    # Hyprland: damit die mitgelieferten Default-Keybinds (Super+Q, Super+R)
+    # auf erster Session etwas öffnen — eigene Config kommt über Dotfiles.
+    kitty
+    hyprlauncher
+    wofi
+    wl-clipboard
   ];
 
   system.configurationRevision = self.rev or self.dirtyRev or null;
