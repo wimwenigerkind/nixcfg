@@ -77,6 +77,19 @@
     ];
   };
 
+  # Dotfiles from github.com/wimwenigerkind/dotfiles, linked read-only from the
+  # store instead of stowed, so they follow the locked flake input. Update with
+  # `nix flake update dotfiles` and a rebuild. ~/.config is created first, or
+  # tmpfiles would create it owned by root.
+  systemd.tmpfiles.rules = [
+    "d /home/wim/.config 0755 wim users -"
+    "L+ /home/wim/.zshrc - - - - ${inputs.dotfiles}/.zshrc"
+    "L+ /home/wim/.zsh - - - - ${inputs.dotfiles}/.zsh"
+    "L+ /home/wim/.tmux.conf - - - - ${inputs.dotfiles}/.tmux.conf"
+    "L+ /home/wim/.vimrc - - - - ${inputs.dotfiles}/.vimrc"
+    "L+ /home/wim/.config/starship.toml - - - - ${inputs.dotfiles}/.config/starship.toml"
+  ];
+
   # Rex personal server as wim, kept running without a login so sessions
   # survive logouts and reboots. Clients reach it with `rex -S ssh://worker-cloud`,
   # so it opens no port.

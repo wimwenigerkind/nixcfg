@@ -7,9 +7,13 @@
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
     # Prebuilt snapshot channel of the Rex terminal multiplexer
     rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
+    dotfiles = {
+      url = "github:wimwenigerkind/dotfiles";
+      flake = false;
+    };
   };
 
-  outputs = inputs@{ self, nixpkgs, nix-darwin, rex }: {
+  outputs = inputs@{ self, nixpkgs, nix-darwin, rex, dotfiles }: {
     darwinConfigurations."Wim-Wenigerkinds-MacBook-Pro" = nix-darwin.lib.darwinSystem {
       specialArgs = { inherit self; };
       modules = [

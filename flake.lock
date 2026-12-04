@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "dotfiles": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794927697,
+        "narHash": "sha256-x5NsEiAAl1f3FJJEtwpH8L8GxLARMFd/+e6pHcdNhjs=",
+        "owner": "wimwenigerkind",
+        "repo": "dotfiles",
+        "rev": "5f063cefb0c18fe330a36e2bb93d560e9c955a45",
+        "type": "github"
+      },
+      "original": {
+        "owner": "wimwenigerkind",
+        "repo": "dotfiles",
+        "type": "github"
+      }
+    },
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
@@ -67,6 +83,7 @@
     },
     "root": {
       "inputs": {
+        "dotfiles": "dotfiles",
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs",
         "rex": "rex"
