@@ -45,6 +45,16 @@
     settings = {
       PasswordAuthentication = false;
       PermitRootLogin = "no";
+      # The NixOS default offers only the -etm MACs; the Rex iOS app speaks
+      # neither, so the plain HMAC-SHA2 ones that OpenSSH itself still enables
+      # are added after them.
+      Macs = [
+        "hmac-sha2-512-etm@openssh.com"
+        "hmac-sha2-256-etm@openssh.com"
+        "umac-128-etm@openssh.com"
+        "hmac-sha2-512"
+        "hmac-sha2-256"
+      ];
     };
   };
 
@@ -129,6 +139,7 @@
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGyxhQh+Qb2MirW1pmDETFQQU3vqomqN+nvDUJq8oFCG"
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEqtPxLeJ9s52htW/LU8BNqJM9h5ud97bwW93WIQrjz+"
+      "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFLVX3Ag3dyzwONm0+fiZEfAPWaJpXSi1Ao+wmo+cW0RHLX1qlC5sOHkx1G1KP5BDCAG/AWA17YwpIHIMuW8Yak= rex@iPhone"
     ];
   };
 
