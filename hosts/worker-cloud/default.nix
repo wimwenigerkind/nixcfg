@@ -66,6 +66,39 @@
   programs.starship.enable = true;
   programs.zoxide.enable = true;
 
+  # One ssh-agent per user as a systemd service, so every Rex session and
+  # agent shares the keys loaded into it instead of starting its own.
+  programs.ssh.startAgent = true;
+  # Rex gives each terminal its own SSH_AUTH_SOCK, which pointed at no socket
+  # when tried; point every shell at the worker agent instead, so agents keep
+  # their keys without a client attached.
+  environment.extraInit = ''
+    export SSH_AUTH_SOCK="/run/user/$(id -u)/ssh-agent"
+  '';
+
+  # The agent forgets its keys when it restarts, on reboot or when a rebuild
+  # changes openssh. The first interactive shell that finds it empty unlocks
+  # 1Password with the account password and loads the keys: the login key and
+  # the git signing key. A service account would need no password, but cannot
+  # read the Private vault. The session token is passed explicitly:
+  # `eval "$(op signin)"` succeeds on empty output, so a failed sign in would go
+  # unnoticed. Needs `op account add --address my.1password.com` once.
+  programs.zsh.interactiveShellInit = ''
+    ssh-add -l >/dev/null 2>&1
+    if [[ $? -eq 1 ]] && op account list 2>/dev/null | grep -q my.1password.com; then
+      print "ssh-agent has no keys, unlocking 1Password to load the SSH keys (Ctrl-C skips)"
+      if op_session=$(op signin --account my.1password.com --raw); then
+        for op_item in 53crpwndysgu2nl5u4g2unpzti pi4h6ynrd7wflvvle2echnddru; do
+          op read --account my.1password.com --session "$op_session" \
+            "op://Private/$op_item/private key?ssh-format=openssh" | ssh-add -
+        done
+      else
+        print "1Password sign in failed, no SSH key loaded"
+      fi
+      unset op_session op_item
+    fi
+  '';
+
   users.users.wim = {
     isNormalUser = true;
     description = "Wim Wenigerkind";
