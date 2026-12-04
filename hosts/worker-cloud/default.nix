@@ -117,6 +117,14 @@
     bun
     htop
     atuin
+    _1password-cli
+    gh
+    fzf
+    go
+    gnumake
+    jq
+    neovim
+    nodejs
   ];
 
   # Needed for `nixos-rebuild --target-host`, which copies unsigned store paths as wim.
