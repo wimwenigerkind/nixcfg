@@ -99,6 +99,28 @@
     fi
   '';
 
+  # Same identity as on the Mac. Commits are signed with the 1Password SSH
+  # signing key, which git reaches through the agent above.
+  programs.git = {
+    enable = true;
+    lfs.enable = true;
+    config = {
+      user = {
+        name = "Wim Wenigerkind";
+        email = "wim.wenigerkind@heptacom.de";
+        signingkey = "key::ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC90FsBycEFKE5afD0IBZMRZ+fe4a6lIJssWvsBpits8";
+      };
+      gpg.format = "ssh";
+      # Lets git verify the own signatures locally, `git log --show-signature`.
+      gpg.ssh.allowedSignersFile = "${pkgs.writeText "allowed_signers" ''
+        wim.wenigerkind@heptacom.de ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC90FsBycEFKE5afD0IBZMRZ+fe4a6lIJssWvsBpits8
+      ''}";
+      commit.gpgsign = true;
+      init.defaultBranch = "main";
+      core.autocrlf = "input";
+    };
+  };
+
   users.users.wim = {
     isNormalUser = true;
     description = "Wim Wenigerkind";
