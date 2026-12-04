@@ -21,3 +21,11 @@ sudo nixos-rebuild switch --flake .#nixos-dell-optiplex
 ```bash
 sudo nixos-rebuild switch --flake .#nixos-macbookair-2011
 ```
+
+## `worker-cloud`
+
+VM for long running agent tasks, reachable over Netbird.
+
+```bash
+sudo nixos-rebuild switch --flake .#worker-cloud
+```

@@ -1,0 +1,120 @@
+{ self, inputs, pkgs, ... }:
+{
+  imports = [ ./hardware-configuration.nix ];
+
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+
+  networking.hostName = "worker-cloud";
+  # Headless server: networkd with a fixed address instead of NetworkManager.
+  networking.useDHCP = false;
+  networking.useNetworkd = true;
+  systemd.network.networks."10-lan" = {
+    matchConfig.Name = "en*";
+    address = [ "10.0.1.20/24" ];
+    gateway = [ "10.0.1.1" ];
+    dns = [ "10.0.1.1" ];
+  };
+
+  # Netbird pushes its DNS settings through resolved.
+  services.resolved.enable = true;
+
+  networking.firewall.allowedTCPPorts = [ 22 ];
+
+  time.timeZone = "Europe/Berlin";
+
+  i18n.defaultLocale = "en_US.UTF-8";
+  i18n.extraLocaleSettings = {
+    LC_ADDRESS = "de_DE.UTF-8";
+    LC_IDENTIFICATION = "de_DE.UTF-8";
+    LC_MEASUREMENT = "de_DE.UTF-8";
+    LC_MONETARY = "de_DE.UTF-8";
+    LC_NAME = "de_DE.UTF-8";
+    LC_NUMERIC = "de_DE.UTF-8";
+    LC_PAPER = "de_DE.UTF-8";
+    LC_TELEPHONE = "de_DE.UTF-8";
+    LC_TIME = "de_DE.UTF-8";
+  };
+
+  console.keyMap = "de";
+
+  services.qemuGuest.enable = true;
+
+  services.openssh = {
+    enable = true;
+    settings = {
+      PasswordAuthentication = false;
+      PermitRootLogin = "no";
+    };
+  };
+
+  # Join the network once with
+  # `sudo netbird up --management-url <url> --setup-key <key>`;
+  # without the url the client enrolls with NetBird Cloud.
+  # The state lives in /var/lib/netbird and survives rebuilds.
+  services.netbird.enable = true;
+
+  programs.mosh = {
+    enable = true;
+    openFirewall = false;
+  };
+  networking.firewall.interfaces."wt0".allowedUDPPortRanges = [
+    { from = 60000; to = 61000; }
+  ];
+
+  programs.zsh.enable = true;
+  programs.starship.enable = true;
+  programs.zoxide.enable = true;
+
+  users.users.wim = {
+    isNormalUser = true;
+    description = "Wim Wenigerkind";
+    extraGroups = [ "wheel" ];
+    shell = pkgs.zsh;
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGyxhQh+Qb2MirW1pmDETFQQU3vqomqN+nvDUJq8oFCG"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEqtPxLeJ9s52htW/LU8BNqJM9h5ud97bwW93WIQrjz+"
+    ];
+  };
+
+  # Rex personal server as wim, kept running without a login so sessions
+  # survive logouts and reboots. Clients reach it with `rex -S ssh://worker-cloud`,
+  # so it opens no port.
+  users.users.wim.linger = true;
+  systemd.user.services.rex = {
+    description = "Rex personal server";
+    wantedBy = [ "default.target" ];
+    serviceConfig = {
+      ExecStart = "${inputs.rex.packages.${pkgs.stdenv.hostPlatform.system}.rex}/bin/rex server run";
+      Restart = "on-failure";
+    };
+  };
+
+  # wim has no password and logs in with keys only.
+  security.sudo.wheelNeedsPassword = false;
+
+  nixpkgs.config.allowUnfree = true;
+
+  environment.systemPackages = with pkgs; [
+    claude-code
+    inputs.rex.packages.${pkgs.stdenv.hostPlatform.system}.rex
+    tmux
+    bun
+    htop
+  ];
+
+  # Needed for `nixos-rebuild --target-host`, which copies unsigned store paths as wim.
+  nix.settings.trusted-users = [ "wim" ];
+
+  # Long running machine: keep the store from filling the disk.
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 30d";
+  };
+
+  system.configurationRevision = self.rev or self.dirtyRev or null;
+
+  # Leave at the release of the first install, see `man configuration.nix`.
+  system.stateVersion = "26.05";
+}
