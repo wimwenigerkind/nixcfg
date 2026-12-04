@@ -145,7 +145,11 @@
     "L+ /home/wim/.config/starship.toml - - - - ${inputs.dotfiles}/.config/starship.toml"
     "d /home/wim/.config/atuin 0755 wim users -"
     "L+ /home/wim/.config/atuin/config.toml - - - - ${inputs.dotfiles}/.config/atuin/config.toml"
+    "d /home/wim/dev 0755 wim users -"
   ];
+
+  # Projects live in ~/dev here instead of ~/Development; goDev reads it.
+  environment.variables.DEV_DIR = "/home/wim/dev";
 
   # Rex personal server as wim, kept running without a login so sessions
   # survive logouts and reboots. Clients reach it with `rex -S ssh://worker-cloud`,
