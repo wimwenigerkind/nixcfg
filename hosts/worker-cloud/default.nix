@@ -88,6 +88,8 @@
     "L+ /home/wim/.tmux.conf - - - - ${inputs.dotfiles}/.tmux.conf"
     "L+ /home/wim/.vimrc - - - - ${inputs.dotfiles}/.vimrc"
     "L+ /home/wim/.config/starship.toml - - - - ${inputs.dotfiles}/.config/starship.toml"
+    "d /home/wim/.config/atuin 0755 wim users -"
+    "L+ /home/wim/.config/atuin/config.toml - - - - ${inputs.dotfiles}/.config/atuin/config.toml"
   ];
 
   # Rex personal server as wim, kept running without a login so sessions
@@ -114,6 +116,7 @@
     tmux
     bun
     htop
+    atuin
   ];
 
   # Needed for `nixos-rebuild --target-host`, which copies unsigned store paths as wim.
