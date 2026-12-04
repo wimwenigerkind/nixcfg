@@ -146,6 +146,13 @@
     "d /home/wim/.config/atuin 0755 wim users -"
     "L+ /home/wim/.config/atuin/config.toml - - - - ${inputs.dotfiles}/.config/atuin/config.toml"
     "d /home/wim/dev 0755 wim users -"
+    # Claude rules and skills live in the private github.com/wimwenigerkind/.claude,
+    # which the store cannot fetch without a key. Clone it once by hand with
+    # `git clone git@github.com:wimwenigerkind/.claude.git ~/.claude-config`;
+    # L, not L+, so a real folder left there is never removed.
+    "d /home/wim/.claude 0755 wim users -"
+    "L /home/wim/.claude/rules - - - - /home/wim/.claude-config/rules"
+    "L /home/wim/.claude/skills - - - - /home/wim/.claude-config/skills"
   ];
 
   # Projects live in ~/dev here instead of ~/Development; goDev reads it.
