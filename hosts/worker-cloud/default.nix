@@ -208,6 +208,7 @@
     jq
     neovim
     nodejs
+    lazygit
   ];
 
   # Needed for `nixos-rebuild --target-host`, which copies unsigned store paths as wim.
