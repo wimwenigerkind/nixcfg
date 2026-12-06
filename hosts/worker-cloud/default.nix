@@ -209,6 +209,8 @@
     neovim
     nodejs
     lazygit
+    kubectl
+    k9s
   ];
 
   # Needed for `nixos-rebuild --target-host`, which copies unsigned store paths as wim.
