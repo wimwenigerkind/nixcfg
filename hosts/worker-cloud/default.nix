@@ -134,7 +134,7 @@
   users.users.wim = {
     isNormalUser = true;
     description = "Wim Wenigerkind";
-    extraGroups = [ "wheel" ];
+    extraGroups = [ "wheel" "docker" ];
     shell = pkgs.zsh;
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGyxhQh+Qb2MirW1pmDETFQQU3vqomqN+nvDUJq8oFCG"
@@ -180,6 +180,12 @@
       ExecStart = "${inputs.rex.packages.${pkgs.stdenv.hostPlatform.system}.rex}/bin/rex server run";
       Restart = "on-failure";
     };
+  };
+
+  virtualisation.docker = {
+    enable = true;
+    # Long running agents leave images and build cache behind.
+    autoPrune.enable = true;
   };
 
   # wim has no password and logs in with keys only.
