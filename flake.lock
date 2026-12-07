@@ -3,11 +3,11 @@
     "dotfiles": {
       "flake": false,
       "locked": {
-        "lastModified": 1796420206,
-        "narHash": "sha256-xoav6a1VxELRa7dS0aTab5aqlQGVp/Ti/y+Ow7BRe9M=",
+        "lastModified": 1796635470,
+        "narHash": "sha256-ZEnYhpQoq20URAO2oBbb7pB3dSWjxRAFntJ3oSHKn60=",
         "owner": "wimwenigerkind",
         "repo": "dotfiles",
-        "rev": "08e12432c63ddd6e960a78bcab3451b45e5d1a62",
+        "rev": "15ed878b6e021094124c473571504475dd937487",
         "type": "github"
       },
       "original": {
