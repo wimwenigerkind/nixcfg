@@ -75,6 +75,10 @@
   programs.zsh.enable = true;
   programs.starship.enable = true;
   programs.zoxide.enable = true;
+  programs.direnv = {
+    enable = true;
+    enableZshIntegration = false;
+  };
 
   # One ssh-agent per user as a systemd service, so every Rex session and
   # agent shares the keys loaded into it instead of starting its own.
