@@ -15,5 +15,8 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nix.settings.trusted-users = [ "root" "wim.wenigerkind" ];
 
-  programs.direnv.enable = true;
+  programs.direnv = {
+    enable = true;
+    settings.global.hide_env_diff = true;
+  };
 }
