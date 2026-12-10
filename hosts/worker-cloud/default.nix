@@ -215,6 +215,7 @@
     lazygit
     kubectl
     k9s
+    bat
   ];
 
   # Needed for `nixos-rebuild --target-host`, which copies unsigned store paths as wim.
