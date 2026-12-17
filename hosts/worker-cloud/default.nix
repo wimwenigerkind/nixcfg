@@ -1,4 +1,4 @@
-{ self, inputs, pkgs, ... }:
+{ self, inputs, options, pkgs, ... }:
 {
   imports = [ ./hardware-configuration.nix ];
 
@@ -168,7 +168,19 @@
     "d /home/wim/.claude 0755 wim users -"
     "L /home/wim/.claude/rules - - - - /home/wim/.claude-config/rules"
     "L /home/wim/.claude/skills - - - - /home/wim/.claude-config/skills"
+    # lazy.nvim writes lazy-lock.json into the config, so nvim comes from a
+    # writable clone instead of the store:
+    # `git clone https://github.com/wimwenigerkind/dotfiles.git ~/dotfiles`
+    "L /home/wim/.config/nvim - - - - /home/wim/dotfiles/.config/nvim"
   ];
+
+  # Mason downloads prebuilt language servers for generic Linux, which only
+  # find their loader and libraries through nix-ld. Setting the libraries
+  # replaces the default set, so icu for marksman is added to it.
+  programs.nix-ld = {
+    enable = true;
+    libraries = options.programs.nix-ld.libraries.default ++ [ pkgs.icu ];
+  };
 
   # Projects live in ~/dev here instead of ~/Development; goDev reads it.
   environment.variables.DEV_DIR = "/home/wim/dev";
@@ -216,6 +228,19 @@
     kubectl
     k9s
     bat
+    # LazyVim: search, treesitter parsers and Mason archives.
+    ripgrep
+    fd
+    gcc
+    tree-sitter
+    unzip
+    # Mason installs the language tools of the LazyVim extras with these.
+    wget
+    python3
+    php84
+    php84Packages.composer
+    cargo
+    jdk
   ];
 
   # Needed for `nixos-rebuild --target-host`, which copies unsigned store paths as wim.
