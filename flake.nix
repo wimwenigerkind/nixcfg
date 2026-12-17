@@ -11,9 +11,14 @@
       url = "github:wimwenigerkind/dotfiles";
       flake = false;
     };
+    # Own packages that are not in nixpkgs, such as odoopack
+    nur-wim = {
+      url = "github:wimwenigerkind/nur-packages";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = inputs@{ self, nixpkgs, nix-darwin, rex, dotfiles }: {
+  outputs = inputs@{ self, nixpkgs, nix-darwin, rex, dotfiles, nur-wim }: {
     darwinConfigurations."Wim-Wenigerkinds-MacBook-Pro" = nix-darwin.lib.darwinSystem {
       specialArgs = { inherit self; };
       modules = [

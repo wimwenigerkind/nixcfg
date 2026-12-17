@@ -66,6 +66,26 @@
         "url": "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.xz"
       }
     },
+    "nur-wim": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797359575,
+        "narHash": "sha256-wfYBGfQZ6hg0MK16Oa0I51pbwSZwdUYGvFSo+WDTGXQ=",
+        "owner": "wimwenigerkind",
+        "repo": "nur-packages",
+        "rev": "49dba3a661c9fdab47b0674c35362d2598715ff7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "wimwenigerkind",
+        "repo": "nur-packages",
+        "type": "github"
+      }
+    },
     "rex": {
       "inputs": {
         "nixpkgs": "nixpkgs_2"
@@ -86,6 +106,7 @@
         "dotfiles": "dotfiles",
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs",
+        "nur-wim": "nur-wim",
         "rex": "rex"
       }
     }

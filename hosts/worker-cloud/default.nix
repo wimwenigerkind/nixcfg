@@ -228,6 +228,7 @@
     kubectl
     k9s
     bat
+    inputs.nur-wim.packages.${pkgs.stdenv.hostPlatform.system}.odoopack
     # LazyVim: search, treesitter parsers and Mason archives.
     ripgrep
     fd
