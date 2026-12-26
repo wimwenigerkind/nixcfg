@@ -144,7 +144,6 @@
       "github"
       "gitkraken"
       "gitkraken-cli"
-      "herd"
       "iterm2"
       "maccy"
       "monitorcontrol"
