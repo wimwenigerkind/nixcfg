@@ -55,7 +55,6 @@
       "cobra-cli"
       "cowsay"
       "curl"
-      "deployer"
       "fstrm"
       "fswatch"
       "fzf"

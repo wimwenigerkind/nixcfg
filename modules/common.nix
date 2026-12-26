@@ -8,6 +8,9 @@
     fastfetch
     uv
     php84Extensions.zstd
+    php84
+    php84Packages.composer
+    deployer
     go-task
     secretspec
   ];

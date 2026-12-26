@@ -238,8 +238,6 @@
     # Mason installs the language tools of the LazyVim extras with these.
     wget
     python3
-    php84
-    php84Packages.composer
     cargo
     jdk
   ];
